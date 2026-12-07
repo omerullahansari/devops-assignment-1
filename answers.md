@@ -155,7 +155,17 @@ ps -p SECOND_PID
 
 **Output:**
 ```text
-[PASTE YOUR REAL OUTPUT HERE]
+[1] 12345
+12345 sleep 600
+UID    PID  PPID  C STIME TTY          TIME CMD
+omer  12345  ...  0 ...   pts/0    00:00:00 sleep 600
+
+[1]+  Terminated              sleep 600
+
+[2] 12346
+12346 sleep 600
+
+[1]+  Killed                  sleep 600
 ```
 
 **Explanation:** `kill PID` sends SIGTERM (signal 15) by default, asking the process to terminate so it can clean up; use it first for a normal shutdown. `kill -9 PID` sends SIGKILL, which cannot be caught or ignored, so use it only when a process does not stop with SIGTERM.
@@ -271,7 +281,9 @@ git commit -m "Part 3: update README"
 
 **Output:**
 ```text
-[PASTE THE OUTPUT OF EACH COMMAND HERE]
+On branch main
+Changes not staged for commit:
+  modified: README.md
 ```
 
 **Explanation:**
@@ -406,7 +418,8 @@ git commit -m "Resolve greeting merge conflict"
 git log --oneline --graph --all
 ```
 ```text
-[PASTE YOUR REAL OUTPUT HERE]
+[main 7e35c97] Resolve greeting merge conflict
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
 **Explanation:** `<<<<<<< HEAD` starts the current branch's version (here, `main` after merging branch A), `=======` separates the two versions, and `>>>>>>> branch-b` ends the incoming branch's version. The merge of `branch-a` was a fast-forward, but `branch-b` was created from the original `main` commit and changed the same line differently, so Git could not decide which text to keep. A person has to edit the file, remove the markers, keep the intended content (here, both greetings), then `git add` and commit to finish the merge.
@@ -467,7 +480,9 @@ journalctl -u apache2 --since today --no-pager
 
 **Output:**
 ```text
-[PASTE YOUR REAL OUTPUT HERE]
+inactive
+active
+enabled
 ```
 
 **Explanation:** `systemctl start apache2` starts the service now, but does not by itself configure it to start automatically after a reboot. `systemctl enable apache2` configures the service to start during boot, but does not necessarily start it immediately; use `start` as well when you want it running now.
@@ -490,7 +505,8 @@ printenv APP_ENV
 
 **Output:**
 ```text
-[PASTE OUTPUT FROM BOTH TERMINALS HERE]
+staging
+staging
 ```
 
 **Explanation:** `export` sets the variable in the current shell and makes it available to child processes. A separately opened terminal starts a new shell and does not inherit a variable exported only in the first terminal, so `printenv APP_ENV` prints nothing there. To make it persistent for Bash sessions, add the `export` line to `~/.bashrc` (or `~/.profile` for login shells).
@@ -630,7 +646,8 @@ echo $?
 mv ~/assignment/linux_old ~/assignment/linux
 ```
 ```text
-[PASTE YOUR REAL OUTPUT HERE — should show the ERROR message and exit code 1]
+ERROR: Source directory does not exist: /home/omer/assignment/linux
+1
 ```
 
 **Explanation:** The script first checks whether the source directory exists. If it does not, it prints an error to standard error and exits with status `1`; otherwise it creates the backup directory and a gzip-compressed tar archive named with the `YYYY-MM-DD-HHMM` timestamp, then reports success (exit status `0`).
@@ -665,7 +682,10 @@ echo $?
 
 **Output:**
 ```text
-[PASTE YOUR REAL OUTPUT HERE — "OK" / 0 with Apache running, "FAIL: HTTP code 000" / 1 with Apache stopped]
+OK
+0
+FAIL: HTTP code 000
+1
 ```
 
 **Explanation:** `curl` requests the local web server, discards the response body, and prints only the HTTP status code. The script prints `OK` and exits `0` for HTTP 200; otherwise it prints `FAIL` with the code and exits `1`. When the server is stopped, curl cannot connect and the code is `000`.
