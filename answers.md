@@ -6,7 +6,7 @@
 **GitHub repository:** https://github.com/omerullahansari/devops-assignment-1  
 **Partner name:** Syed Muhammad Ammar Hussain (GitHub: SyedAmmarJafri)  
 **Your pull request:** https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3  
-**Partner's pull request:** https://github.com/omerullahansari/devops-assignment-1/pull/2
+**Partner's pull request:** https://github.com/omerullahansari/devops-assignment-1/pull/1
 
 ---
 
