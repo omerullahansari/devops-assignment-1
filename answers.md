@@ -1,8 +1,8 @@
 # DevOps Assignment 1 — Answers
 
 **Student name:** Omerullah Ansari  
-**Roll number:** [YOUR ROLL NUMBER]  
-**Section:** [YOUR SECTION]  
+**Roll number:** 65584  
+**Section:** BSCS
 **GitHub repository:** https://github.com/omerullahansari/devops-assignment-1  
 **Partner name:** Syed Muhammad Ammar Hussain (GitHub: SyedAmmarJafri)  
 **Your pull request:** https://github.com/SyedAmmarJafri/devops-assignment-1/pull/3  
